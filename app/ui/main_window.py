@@ -7,11 +7,12 @@ from PySide6.QtWidgets import QMainWindow, QMessageBox, QTabWidget
 
 from ..config import Config, config_dir
 from ..i18n import I18n
+from ..tools.stories_saver import parse_targets
 from .config_tab import ConfigTab
 from .tool_tabs import (
     BackupTab, ChatActivityTab, CleanerTab, LinksCompareTab,
     PostImageReplacerTab, RepostGroupTab, RepostTab, RestoreTab,
-    UsersExtractorTab,
+    StoriesSaverTab, UsersExtractorTab,
 )
 
 
@@ -36,6 +37,7 @@ class MainWindow(QMainWindow):
         self.restore_tab = RestoreTab(self.cfg, self.i18n)
         self.repost_tab = RepostTab(self.cfg, self.i18n)
         self.repost_group_tab = RepostGroupTab(self.cfg, self.i18n)
+        self.stories_saver_tab = StoriesSaverTab(self.cfg, self.i18n)
         self.cleaner_tab = CleanerTab(self.cfg, self.i18n)
         self.users_extractor_tab = UsersExtractorTab(self.cfg, self.i18n)
         self.post_replacer_tab = PostImageReplacerTab(self.cfg, self.i18n)
@@ -43,7 +45,8 @@ class MainWindow(QMainWindow):
         self.chat_activity_tab = ChatActivityTab(self.cfg, self.i18n)
 
         self.tool_tabs = [self.backup_tab, self.restore_tab, self.repost_tab,
-                          self.repost_group_tab, self.cleaner_tab,
+                          self.repost_group_tab, self.stories_saver_tab,
+                          self.cleaner_tab,
                           self.users_extractor_tab, self.post_replacer_tab,
                           self.links_compare_tab, self.chat_activity_tab]
 
@@ -52,6 +55,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.restore_tab, tr("tab_restore"))
         self.tabs.addTab(self.repost_tab, tr("tab_repost"))
         self.tabs.addTab(self.repost_group_tab, tr("tab_repost_group"))
+        self.tabs.addTab(self.stories_saver_tab, tr("tab_stories_saver"))
         self.tabs.addTab(self.cleaner_tab, tr("tab_cleaner"))
         self.tabs.addTab(self.users_extractor_tab, tr("tab_users_extractor"))
         self.tabs.addTab(self.post_replacer_tab, tr("tab_post_replacer"))
@@ -142,6 +146,10 @@ class MainWindow(QMainWindow):
         self.repost_group_tab.source_edit.setText(self.cfg.get("REPOST_GROUP_SOURCE"))
         self.repost_group_tab.author_edit.setText(self.cfg.get("REPOST_GROUP_AUTHOR"))
         self.repost_group_tab.target_edit.setText(self.cfg.get("REPOST_GROUP_TARGET"))
+        self.stories_saver_tab.targets_edit.setPlainText("\n".join(
+            parse_targets(self.cfg.get("STORIES_SAVER_TARGETS"))))
+        self.stories_saver_tab.folder_edit.setText(
+            self.cfg.get("STORIES_SAVER_FOLDER") or self.cfg.default_stories_dir())
         self.cleaner_tab.channel_edit.setText(self.cfg.get("CHANNEL_ID"))
         self.cleaner_tab.keep_list.clear()
         self.cleaner_tab._load_keep_ids()

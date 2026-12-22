@@ -22,6 +22,8 @@ FIELDS = [
     "REPOST_GROUP_SOURCE",  # repost-group source (a group, not a channel)
     "REPOST_GROUP_AUTHOR",  # repost-group author/source-of-repost filter
     "REPOST_GROUP_TARGET",  # repost-group target
+    "STORIES_SAVER_TARGETS",  # stories saver: users/channels, comma-separated
+    "STORIES_SAVER_FOLDER",  # stories saver: last-used output folder
     "USERS_EXTRACTOR_GROUP_A",  # users extractor: first group to compare
     "USERS_EXTRACTOR_GROUP_B",  # users extractor: second group to compare
     "LINKS_COMPARE_CHANNEL",  # links compare: channel/group to scan for links
@@ -125,6 +127,9 @@ class Config:
 
     def default_backup_dir(self) -> str:
         return str(Path.home() / APP_NAME / "backup")
+
+    def default_stories_dir(self) -> str:
+        return str(Path.home() / APP_NAME / "stories")
 
     # ------------------------------------------------------------- .env io
     def import_env(self, path: str) -> int:

@@ -28,6 +28,7 @@ from ..tools.post_image_replacer import run_post_image_replace
 from ..tools.repost import run_repost
 from ..tools.repost_group import count_repost_group, run_repost_group
 from ..tools.restore import run_restore
+from ..tools.stories_saver import parse_targets, run_stories_saver
 from ..tools.users_extractor import add_users_to_group, run_users_extractor
 from ..worker import LocalTaskWorker
 from .base_tab import ToolTab
@@ -510,6 +511,44 @@ class RepostGroupTab(ToolTab):
             "author": self.author_edit.text().strip(),
         }
         self.launch(count_repost_group, params)
+
+
+# ============================================================ Stories saver
+
+class StoriesSaverTab(ToolTab):
+    tool_name = "stories_saver"
+
+    def help_text(self) -> str:
+        return self.tr_("stories_saver_help")
+
+    def build_form(self) -> None:
+        self.targets_edit = QPlainTextEdit()
+        self.targets_edit.setPlaceholderText(
+            self.tr_("stories_saver_targets_placeholder"))
+        self.targets_edit.setMinimumHeight(110)
+        self.targets_edit.setPlainText(
+            "\n".join(parse_targets(self.cfg.get("STORIES_SAVER_TARGETS"))))
+        self.form.addRow(self.tr_("stories_saver_targets"), self.targets_edit)
+
+        self.folder_edit = QLineEdit(
+            self.cfg.get("STORIES_SAVER_FOLDER") or self.cfg.default_stories_dir())
+        self.form.addRow(self.tr_("stories_saver_folder"),
+                         _folder_row(self, self.folder_edit, self.tr_("browse")))
+
+    def collect_params(self) -> dict | None:
+        targets = parse_targets(self.targets_edit.toPlainText())
+        folder = self.folder_edit.text().strip()
+        if not targets or not folder:
+            QMessageBox.warning(self, self.tr_("app_title"),
+                                self.tr_("stories_saver_need_input"))
+            return None
+        self.cfg.profile["STORIES_SAVER_TARGETS"] = ", ".join(targets)
+        self.cfg.profile["STORIES_SAVER_FOLDER"] = folder
+        self.cfg.save()
+        return {"targets": targets, "output_folder": folder}
+
+    def tool_func(self):
+        return run_stories_saver
 
 
 # ==================================================== Keep-list review dialog

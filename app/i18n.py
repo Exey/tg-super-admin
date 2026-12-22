@@ -9,6 +9,7 @@ EN = {
     "tab_restore": "📤 Restore to topic",
     "tab_repost": "🔁 Repost channel",
     "tab_repost_group": "🔀 Repost group",
+    "tab_stories_saver": "📱 Stories saver",
     "tab_cleaner": "🧹 Cleaner",
     "tab_users_extractor": "🧮 Users diff",
     "tab_post_replacer": "🖼 Post replacer",
@@ -136,6 +137,21 @@ EN = {
     "repost_group_need_source_author": "Fill in both the source group and the "
                                        "author/source filter first.",
     "count_matches": "🔢 Count matches",
+    # stories saver tab
+    "stories_saver_help": "Batch-downloads all stories (active + pinned to the "
+                          "profile) of the users and channels you list, into "
+                          "the folder you choose — one subfolder per user/"
+                          "channel. 👻 Ghost mode: stories are saved without "
+                          "being marked as viewed, so their owners never see "
+                          "you in the viewers list. Stories already on disk "
+                          "are skipped, so you can re-run the same list any "
+                          "time to catch new ones.",
+    "stories_saver_targets": "Users / channels (one per line)",
+    "stories_saver_targets_placeholder": "@username, t.me link, or numeric ID — "
+                                         "one per line (commas work too)",
+    "stories_saver_folder": "Save to folder",
+    "stories_saver_need_input": "Add at least one user/channel and pick a "
+                                "folder to save into.",
     # cleaner tab
     "cleaner_help": "Deletes ALL messages in a channel/group where you have "
                     "“Delete messages” admin right — except the posts you add "
@@ -311,6 +327,7 @@ RU = {
     "tab_restore": "📤 Восстановить в топик",
     "tab_repost": "🔁 Репост канала",
     "tab_repost_group": "🔀 Репост группы",
+    "tab_stories_saver": "📱 Сохранение сторис",
     "tab_cleaner": "🧹 Очистка",
     "tab_users_extractor": "🧮 Разница юзеров",
     "tab_post_replacer": "🖼 Замена в постах",
@@ -430,6 +447,21 @@ RU = {
     "repost_group_need_source_author": "Сначала укажите группу-источник и "
                                        "фильтр автора/источника.",
     "count_matches": "🔢 Посчитать совпадения",
+    "stories_saver_help": "Массово скачивает все сторис (активные и закреплённые "
+                          "в профиле) указанных пользователей и каналов в "
+                          "выбранную папку — по подпапке на каждого. "
+                          "👻 Режим призрака: сторис сохраняются без отметки "
+                          "«просмотрено», поэтому владельцы не увидят вас в "
+                          "списке зрителей. Уже скачанные сторис "
+                          "пропускаются — можно запускать тот же список "
+                          "снова, чтобы забрать новые.",
+    "stories_saver_targets": "Пользователи / каналы (по одному в строке)",
+    "stories_saver_targets_placeholder": "@username, ссылка t.me или числовой "
+                                         "ID — по одному в строке (можно "
+                                         "через запятую)",
+    "stories_saver_folder": "Сохранять в папку",
+    "stories_saver_need_input": "Добавьте хотя бы одного пользователя/канал и "
+                                "выберите папку для сохранения.",
     "cleaner_help": "Удаляет ВСЕ сообщения в канале/группе, где у вас есть право "
                     "«Удаление сообщений» — кроме постов из списка исключений "
                     "ниже. Если сохранённый пост — часть альбома (2–10 медиа), "
